@@ -272,7 +272,7 @@
 
   <script>
     // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
-    const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFjmB5EWKNlKyHKwSrhyJewTNlppbMrJK4vDR2riAoDY9ADM5xzp-FZdpkc9tZFAhoXQ/exec";
 
     let sessionCreds = { email: "", passcode: "" };
 
@@ -329,9 +329,14 @@
       try {
         const data = await callApi({ action: "login", email, passcode });
         if (data.ok) {
-          sessionCreds = { email, passcode };
-          document.getElementById("userName").textContent = data.name;
-          showView("drawView");
+          if (data.alreadyDrawn) {
+            document.getElementById("drawnName").textContent = data.drawnName;
+            showView("revealView");
+          } else {
+            sessionCreds = { email, passcode };
+            document.getElementById("userName").textContent = data.name;
+            showView("drawView");
+          }
         } else {
           showError("loginError", data.message || "Login failed.");
         }

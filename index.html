@@ -6,11 +6,10 @@
   <title>Christmas & New Year Secret Lot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
   <style>
     :root {
       --bg-1: #071917;
-      --bg-2: #0f2f2a;
       --gold: #f5c451;
       --crimson: #e63946;
       --glass: rgba(255, 255, 255, 0.08);
@@ -106,7 +105,7 @@
 
     .field {
       text-align: left;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     label {
@@ -149,15 +148,43 @@
     button:hover:not(:disabled) { transform: translateY(-2px); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .error {
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      box-shadow: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 10px 14px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px;
+      margin-top: 6px;
+    }
+
+    .msg {
       margin-top: 14px;
       padding: 11px 14px;
       border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .msg.error {
       background: rgba(230, 57, 70, 0.18);
       border: 1px solid rgba(230, 57, 70, 0.45);
       color: #ffb3b8;
-      font-size: 0.88rem;
-      display: none;
+    }
+
+    .msg.success {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
     }
 
     .view { display: none; }
@@ -204,6 +231,19 @@
       line-height: 1.5;
     }
 
+    .account-panel {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #resetForm {
+      display: none;
+      margin-top: 14px;
+      text-align: left;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -228,7 +268,7 @@
     <!-- VIEW 1: LOGIN -->
     <section id="loginView" class="view active">
       <h1>Secret Friend Lot</h1>
-      <p class="sub">Sign in with your Email ID and personal passcode to draw your festive match.</p>
+      <p class="sub">Sign in with your Email ID and personal passcode to draw or check your festive match.</p>
 
       <div class="progress-wrap" id="progressWrap" style="display:none;">
         <span id="progressText">Loading lot status...</span>
@@ -238,7 +278,7 @@
       <form id="loginForm">
         <div class="field">
           <label for="email">Email ID</label>
-          <input type="email" id="email" placeholder="your.abb.mail@in.abb.com" required autocomplete="email" />
+          <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" />
         </div>
         <div class="field">
           <label for="passcode">Passcode</label>
@@ -246,7 +286,7 @@
         </div>
         <button type="submit" id="loginBtn">Verify &amp; Enter</button>
       </form>
-      <div class="error" id="loginError"></div>
+      <div class="msg error" id="loginError"></div>
     </section>
 
     <!-- VIEW 2: DRAW LOT -->
@@ -255,18 +295,40 @@
       <p class="sub">Your credentials are verified. Tap below to pick your secret friend. You only get one draw!</p>
       <div class="gift-emoji" id="giftIcon">🎁</div>
       <button id="drawBtn">Get My Lot</button>
-      <div class="error" id="drawError"></div>
+      <div class="msg error" id="drawError"></div>
     </section>
 
     <!-- VIEW 3: REVEAL -->
     <section id="revealView" class="view">
       <h1>Your Secret Friend!</h1>
-      <p class="sub">Keep it a secret until the celebration.</p>
+      <p class="sub">Keep it top secret until the celebration.</p>
       <div class="reveal-box">
         <div class="reveal-label">You are gifting</div>
         <div class="reveal-name" id="drawnName"></div>
       </div>
-      <p class="notice">📸 <strong>Take a screenshot now!</strong> Your login is now locked so no one else can view or re-draw your lot.</p>
+      <p class="notice">🔒 Your draw is locked. You can log back in anytime with your passcode to check your match or future gift drop-off details.</p>
+    </section>
+
+    <!-- SHARED LOGGED-IN PANEL: OPTIONAL PASSCODE RESET & SIGN OUT -->
+    <section id="accountPanel" class="account-panel">
+      <button type="button" id="toggleResetBtn" class="btn-secondary">
+        🔑 Change My Passcode (Optional)
+      </button>
+
+      <form id="resetForm">
+        <div class="field">
+          <label for="newPasscode">New Passcode (min 4 characters)</label>
+          <input type="password" id="newPasscode" placeholder="Enter new passcode" minlength="4" required />
+        </div>
+        <div class="field">
+          <label for="confirmPasscode">Confirm New Passcode</label>
+          <input type="password" id="confirmPasscode" placeholder="Re-enter new passcode" minlength="4" required />
+        </div>
+        <button type="submit" id="resetSubmitBtn">Save New Passcode</button>
+        <div class="msg" id="resetMsg"></div>
+      </form>
+
+      <button type="button" id="logoutBtn" class="btn-ghost">Sign Out</button>
     </section>
   </main>
 
@@ -276,7 +338,6 @@
 
     let sessionCreds = { email: "", passcode: "" };
 
-    // Load live progress bar
     async function loadProgress() {
       if (!SCRIPT_URL.startsWith("http")) return;
       try {
@@ -306,19 +367,26 @@
     function showView(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+      document.getElementById("accountPanel").style.display =
+        (id === "drawView" || id === "revealView") ? "block" : "none";
     }
 
-    function showError(elId, msg) {
+    function showMessage(elId, msg, isSuccess = false) {
       const el = document.getElementById(elId);
       el.textContent = msg;
+      el.className = "msg " + (isSuccess ? "success" : "error");
       el.style.display = "block";
+    }
+
+    function hideMessage(elId) {
+      document.getElementById(elId).style.display = "none";
     }
 
     // Handle Login
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("loginBtn");
-      document.getElementById("loginError").style.display = "none";
+      hideMessage("loginError");
 
       const email = document.getElementById("email").value.trim();
       const passcode = document.getElementById("passcode").value.trim();
@@ -329,19 +397,19 @@
       try {
         const data = await callApi({ action: "login", email, passcode });
         if (data.ok) {
+          sessionCreds = { email, passcode };
           if (data.alreadyDrawn) {
             document.getElementById("drawnName").textContent = data.drawnName;
             showView("revealView");
           } else {
-            sessionCreds = { email, passcode };
             document.getElementById("userName").textContent = data.name;
             showView("drawView");
           }
         } else {
-          showError("loginError", data.message || "Login failed.");
+          showMessage("loginError", data.message || "Login failed.");
         }
-      } catch (err) {
-        showError("loginError", "Could not connect to the server. Check your internet or Apps Script URL.");
+      } catch (_) {
+        showMessage("loginError", "Could not connect to the server. Check your internet or Apps Script URL.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Verify & Enter";
@@ -352,7 +420,7 @@
     document.getElementById("drawBtn").addEventListener("click", async () => {
       const btn = document.getElementById("drawBtn");
       const gift = document.getElementById("giftIcon");
-      document.getElementById("drawError").style.display = "none";
+      hideMessage("drawError");
 
       btn.disabled = true;
       btn.textContent = "Shuffling lots...";
@@ -364,18 +432,80 @@
           document.getElementById("drawnName").textContent = data.drawnName;
           showView("revealView");
           confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+          loadProgress();
         } else {
-          showError("drawError", data.message || "Could not draw a lot.");
+          showMessage("drawError", data.message || "Could not draw a lot.");
           btn.disabled = false;
           btn.textContent = "Get My Lot";
           gift.classList.remove("shake");
         }
-      } catch (err) {
-        showError("drawError", "Connection error. Please try again.");
+      } catch (_) {
+        showMessage("drawError", "Connection error. Please try again.");
         btn.disabled = false;
         btn.textContent = "Get My Lot";
         gift.classList.remove("shake");
       }
+    });
+
+    // Toggle Optional Passcode Reset Form
+    document.getElementById("toggleResetBtn").addEventListener("click", () => {
+      const form = document.getElementById("resetForm");
+      form.style.display = form.style.display === "none" || form.style.display === "" ? "block" : "none";
+      hideMessage("resetMsg");
+    });
+
+    // Handle Passcode Reset
+    document.getElementById("resetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("resetSubmitBtn");
+      hideMessage("resetMsg");
+
+      const newPasscode = document.getElementById("newPasscode").value.trim();
+      const confirmPasscode = document.getElementById("confirmPasscode").value.trim();
+
+      if (newPasscode !== confirmPasscode) {
+        showMessage("resetMsg", "Passcodes do not match. Please try again.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      try {
+        const data = await callApi({
+          action: "resetPassword",
+          email: sessionCreds.email,
+          passcode: sessionCreds.passcode,
+          newPasscode
+        });
+
+        if (data.ok) {
+          sessionCreds.passcode = newPasscode;
+          document.getElementById("newPasscode").value = "";
+          document.getElementById("confirmPasscode").value = "";
+          showMessage("resetMsg", "✅ " + data.message, true);
+        } else {
+          showMessage("resetMsg", data.message || "Could not update passcode.");
+        }
+      } catch (_) {
+        showMessage("resetMsg", "Connection error. Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save New Passcode";
+      }
+    });
+
+    // Handle Sign Out
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionCreds = { email: "", passcode: "" };
+      document.getElementById("loginForm").reset();
+      document.getElementById("resetForm").reset();
+      document.getElementById("resetForm").style.display = "none";
+      hideMessage("loginError");
+      hideMessage("drawError");
+      hideMessage("resetMsg");
+      showView("loginView");
+      loadProgress();
     });
 
     // Lightweight Snowfall Canvas

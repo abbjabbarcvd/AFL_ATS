@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas & New Year Secret Lot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-1: #071917;
+      --bg-2: #0f2f2a;
+      --gold: #f5c451;
+      --crimson: #e63946;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #163e37 0%, var(--bg-1) 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.15);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    p.sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .progress-wrap {
+      margin-bottom: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #ff9f43);
+      transition: width 0.6s ease;
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: var(--gold); }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #141414;
+      background: linear-gradient(135deg, #ffd166, #f59e0b);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+      transition: transform 0.18s ease, opacity 0.2s;
+      margin-top: 8px;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-2px); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .error {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(230, 57, 70, 0.18);
+      border: 1px solid rgba(230, 57, 70, 0.45);
+      color: #ffb3b8;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.4s ease; }
+
+    .gift-emoji {
+      font-size: 4.5rem;
+      margin: 12px 0 18px;
+      display: inline-block;
+      animation: float 2.4s ease-in-out infinite;
+    }
+
+    .gift-emoji.shake {
+      animation: shake 0.45s ease-in-out infinite;
+    }
+
+    .reveal-box {
+      margin: 22px 0;
+      padding: 26px 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(245, 196, 81, 0.16), rgba(230, 57, 70, 0.14));
+      border: 1px solid rgba(245, 196, 81, 0.45);
+    }
+
+    .reveal-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .reveal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(245, 196, 81, 0.4);
+    }
+
+    .notice {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg) scale(1.05); }
+      25% { transform: rotate(-10deg) scale(1.08); }
+      75% { transform: rotate(10deg) scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main class="card">
+    <div class="badge">Christmas &amp; New Year 2027</div>
+
+    <!-- VIEW 1: LOGIN -->
+    <section id="loginView" class="view active">
+      <h1>Secret Friend Lot</h1>
+      <p class="sub">Sign in with your Email ID and personal passcode to draw your festive match.</p>
+
+      <div class="progress-wrap" id="progressWrap" style="display:none;">
+        <span id="progressText">Loading lot status...</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email ID</label>
+          <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="passcode">Passcode</label>
+          <input type="password" id="passcode" placeholder="Enter your passcode" required />
+        </div>
+        <button type="submit" id="loginBtn">Verify &amp; Enter</button>
+      </form>
+      <div class="error" id="loginError"></div>
+    </section>
+
+    <!-- VIEW 2: DRAW LOT -->
+    <section id="drawView" class="view">
+      <h1>Welcome, <span id="userName"></span>!</h1>
+      <p class="sub">Your credentials are verified. Tap below to pick your secret friend. You only get one draw!</p>
+      <div class="gift-emoji" id="giftIcon">🎁</div>
+      <button id="drawBtn">Get My Lot</button>
+      <div class="error" id="drawError"></div>
+    </section>
+
+    <!-- VIEW 3: REVEAL -->
+    <section id="revealView" class="view">
+      <h1>Your Secret Friend!</h1>
+      <p class="sub">Keep it a secret until the celebration.</p>
+      <div class="reveal-box">
+        <div class="reveal-label">You are gifting</div>
+        <div class="reveal-name" id="drawnName"></div>
+      </div>
+      <p class="notice">📸 <strong>Take a screenshot now!</strong> Your login is now locked so no one else can view or re-draw your lot.</p>
+    </section>
+  </main>
+
+  <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
+    const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+    let sessionCreds = { email: "", passcode: "" };
+
+    // Load live progress bar
+    async function loadProgress() {
+      if (!SCRIPT_URL.startsWith("http")) return;
+      try {
+        const res = await fetch(SCRIPT_URL, { redirect: "follow" });
+        const data = await res.json();
+        if (data.ok && data.total > 0) {
+          document.getElementById("progressWrap").style.display = "block";
+          document.getElementById("progressText").textContent =
+            `${data.completed} of ${data.total} friends have drawn their lots`;
+          document.getElementById("progressFill").style.width =
+            `${Math.round((data.completed / data.total) * 100)}%`;
+        }
+      } catch (_) {}
+    }
+    loadProgress();
+
+    async function callApi(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function showError(elId, msg) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    // Handle Login
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginBtn");
+      document.getElementById("loginError").style.display = "none";
+
+      const email = document.getElementById("email").value.trim();
+      const passcode = document.getElementById("passcode").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+
+      try {
+        const data = await callApi({ action: "login", email, passcode });
+        if (data.ok) {
+          sessionCreds = { email, passcode };
+          document.getElementById("userName").textContent = data.name;
+          showView("drawView");
+        } else {
+          showError("loginError", data.message || "Login failed.");
+        }
+      } catch (err) {
+        showError("loginError", "Could not connect to the server. Check your internet or Apps Script URL.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify & Enter";
+      }
+    });
+
+    // Handle Draw Lot
+    document.getElementById("drawBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("drawBtn");
+      const gift = document.getElementById("giftIcon");
+      document.getElementById("drawError").style.display = "none";
+
+      btn.disabled = true;
+      btn.textContent = "Shuffling lots...";
+      gift.classList.add("shake");
+
+      try {
+        const data = await callApi({ action: "draw", ...sessionCreds });
+        if (data.ok) {
+          document.getElementById("drawnName").textContent = data.drawnName;
+          showView("revealView");
+          confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+        } else {
+          showError("drawError", data.message || "Could not draw a lot.");
+          btn.disabled = false;
+          btn.textContent = "Get My Lot";
+          gift.classList.remove("shake");
+        }
+      } catch (err) {
+        showError("drawError", "Connection error. Please try again.");
+        btn.disabled = false;
+        btn.textContent = "Get My Lot";
+        gift.classList.remove("shake");
+      }
+    });
+
+    // Lightweight Snowfall Canvas
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.5 + 0.8,
+        d: Math.random() * 1.1 + 0.4
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      }
+      ctx.fill();
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+  </script>
+</body>
+</html>

@@ -12,6 +12,7 @@
       --bg-1: #071917;
       --gold: #f5c451;
       --crimson: #e63946;
+      --green: #22c55e;
       --glass: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
@@ -43,13 +44,13 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 36px 28px;
+      padding: 34px 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       text-align: center;
     }
@@ -61,7 +62,7 @@
       background: rgba(245, 196, 81, 0.15);
       border: 1px solid rgba(245, 196, 81, 0.35);
       color: var(--gold);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -70,20 +71,20 @@
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       line-height: 1.2;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     p.sub {
       color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 24px;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
       line-height: 1.5;
     }
 
     .progress-wrap {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       font-size: 0.82rem;
       color: var(--muted);
     }
@@ -105,42 +106,44 @@
 
     .field {
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-weight: 500;
     }
 
-    input {
+    input, select {
       width: 100%;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.32);
       color: var(--text);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      font-family: inherit;
       outline: none;
       transition: border-color 0.2s;
     }
 
-    input:focus { border-color: var(--gold); }
+    select option { background: #0f2f2a; color: #f8fafc; }
+    input:focus, select:focus { border-color: var(--gold); }
 
     button {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
       border-radius: 12px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       color: #141414;
       background: linear-gradient(135deg, #ffd166, #f59e0b);
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.25);
       transition: transform 0.18s ease, opacity 0.2s;
       margin-top: 8px;
     }
@@ -148,11 +151,17 @@
     button:hover:not(:disabled) { transform: translateY(-2px); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    .btn-green {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #052e16;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.25);
+    }
+
     .btn-secondary {
       background: rgba(255, 255, 255, 0.1);
       color: var(--text);
       box-shadow: none;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       padding: 10px 14px;
     }
@@ -168,10 +177,10 @@
     }
 
     .msg {
-      margin-top: 14px;
-      padding: 11px 14px;
+      margin-top: 12px;
+      padding: 10px 13px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       display: none;
     }
 
@@ -197,50 +206,92 @@
       animation: float 2.4s ease-in-out infinite;
     }
 
-    .gift-emoji.shake {
-      animation: shake 0.45s ease-in-out infinite;
-    }
+    .gift-emoji.shake { animation: shake 0.45s ease-in-out infinite; }
 
     .reveal-box {
-      margin: 22px 0;
-      padding: 26px 18px;
+      margin: 18px 0;
+      padding: 22px 16px;
       border-radius: 18px;
       background: linear-gradient(145deg, rgba(245, 196, 81, 0.16), rgba(230, 57, 70, 0.14));
       border: 1px solid rgba(245, 196, 81, 0.45);
     }
 
     .reveal-label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .reveal-name {
       font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 4px 20px rgba(245, 196, 81, 0.4);
     }
 
-    .notice {
-      font-size: 0.82rem;
+    .sub-card {
+      margin-top: 16px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+    }
+
+    .sub-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sub-card h2 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .pill.pending { background: rgba(255,255,255,0.12); color: var(--muted); }
+    .pill.dropped { background: rgba(245,196,81,0.2); color: var(--gold); }
+    .pill.collected { background: rgba(34,197,94,0.2); color: #86efac; }
+
+    .pickup-highlight {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .funny-box {
+      font-size: 0.88rem;
       color: var(--muted);
       line-height: 1.5;
+      margin-bottom: 10px;
+      min-height: 42px;
     }
 
     .account-panel {
       display: none;
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     #resetForm {
       display: none;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: left;
     }
 
@@ -268,7 +319,7 @@
     <!-- VIEW 1: LOGIN -->
     <section id="loginView" class="view active">
       <h1>Secret Friend Lot</h1>
-      <p class="sub">Sign in with your Email ID and personal passcode to draw or check your festive match.</p>
+      <p class="sub">Sign in with your Email ID and personal passcode.</p>
 
       <div class="progress-wrap" id="progressWrap" style="display:none;">
         <span id="progressText">Loading lot status...</span>
@@ -278,7 +329,7 @@
       <form id="loginForm">
         <div class="field">
           <label for="email">Email ID</label>
-          <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" />
+          <input type="email" id="email" placeholder="you@company.com" required autocomplete="email" />
         </div>
         <div class="field">
           <label for="passcode">Passcode</label>
@@ -292,28 +343,84 @@
     <!-- VIEW 2: DRAW LOT -->
     <section id="drawView" class="view">
       <h1>Welcome, <span id="userName"></span>!</h1>
-      <p class="sub">Your credentials are verified. Tap below to pick your secret friend. You only get one draw!</p>
+      <p class="sub">Your credentials are verified. Tap below to pick your secret friend. One draw only!</p>
       <div class="gift-emoji" id="giftIcon">🎁</div>
       <button id="drawBtn">Get My Lot</button>
       <div class="msg error" id="drawError"></div>
     </section>
 
-    <!-- VIEW 3: REVEAL -->
+    <!-- VIEW 3: REVEAL + DROP & COLLECT -->
     <section id="revealView" class="view">
       <h1>Your Secret Friend!</h1>
-      <p class="sub">Keep it top secret until the celebration.</p>
       <div class="reveal-box">
         <div class="reveal-label">You are gifting</div>
         <div class="reveal-name" id="drawnName"></div>
       </div>
-      <p class="notice">🔒 Your draw is locked. You can log back in anytime with your passcode to check your match or future gift drop-off details.</p>
+
+      <!-- CARD A: DROP YOUR GIFT -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <h2>🎁 Drop Off Your Gift</h2>
+          <span class="pill pending" id="dropStatusPill">Pending</span>
+        </div>
+        <div id="dropFormWrap">
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px; line-height:1.4;">
+            Check that they are <strong>Available on Teams</strong>, place the labeled gift in a free room, then confirm below to ping them!
+          </p>
+          <form id="dropForm">
+            <div class="field">
+              <label for="roomSelect">Meeting Room</label>
+              <select id="roomSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="dropHint">Quick Spot Hint (Optional)</label>
+              <input type="text" id="dropHint" placeholder="e.g., Near the whiteboard / under the TV" maxlength="100" />
+            </div>
+            <button type="submit" id="dropBtn">🎁 I've Dropped the Gift</button>
+          </form>
+        </div>
+        <div id="dropCollectedNote" style="display:none; font-size:0.86rem; color:#86efac;">
+          🎉 Mission accomplished! Your giftee has already picked up your gift.
+        </div>
+        <div class="msg" id="dropMsg"></div>
+      </div>
+
+      <!-- CARD B: COLLECT YOUR GIFT -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <h2>🎄 Collect Your Gift</h2>
+          <span class="pill pending" id="pickupStatusPill">Waiting</span>
+        </div>
+
+        <!-- State 1: Waiting on Santa -->
+        <div id="pickupPendingBox">
+          <div class="funny-box" id="funnyText">
+            Your Secret Santa hasn't dropped your gift yet. Stay tuned!
+          </div>
+          <button type="button" id="pingSantaBtn" class="btn-secondary">🛷 Check Santa's Sleigh Radar</button>
+        </div>
+
+        <!-- State 2: Gift Dropped! -->
+        <div id="pickupReadyBox" style="display:none;">
+          <div class="pickup-highlight">
+            <div><strong>📍 Room:</strong> <span id="pickupRoom"></span></div>
+            <div id="pickupHintRow" style="margin-top:4px;"><strong>💡 Hint:</strong> <span id="pickupHint"></span></div>
+            <div style="margin-top:6px; font-size:0.82rem; color:#fde68a;">⚡ Go grab it within 15 minutes!</div>
+          </div>
+          <button type="button" id="collectBtn" class="btn-green">✅ Got My Gift!</button>
+        </div>
+
+        <!-- State 3: Collected -->
+        <div id="pickupDoneBox" style="display:none; font-size:0.88rem; color:#86efac;">
+          🎉 You've collected your gift! Happy Christmas &amp; New Year!
+        </div>
+        <div class="msg" id="pickupMsg"></div>
+      </div>
     </section>
 
-    <!-- SHARED LOGGED-IN PANEL: OPTIONAL PASSCODE RESET & SIGN OUT -->
+    <!-- SHARED LOGGED-IN PANEL -->
     <section id="accountPanel" class="account-panel">
-      <button type="button" id="toggleResetBtn" class="btn-secondary">
-        🔑 Change My Passcode (Optional)
-      </button>
+      <button type="button" id="toggleResetBtn" class="btn-secondary">🔑 Change My Passcode (Optional)</button>
 
       <form id="resetForm">
         <div class="field">
@@ -334,9 +441,19 @@
 
   <script>
     // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFjmB5EWKNlKyHKwSrhyJewTNlppbMrJK4vDR2riAoDY9ADM5xzp-FZdpkc9tZFAhoXQ/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwdKaW-CzKoV_5tPWj9R-CrnKYRAmknKvgfIOO8ygVUQEkNwQSz98Kf8DMxXqpiBQUMdw/exec";
 
     let sessionCreds = { email: "", passcode: "" };
+
+    const FUNNY_LINES = [
+      "Radar check: Your Santa's sleigh is currently stuck in traffic. Check back soon! 🛷",
+      "Your Santa is still negotiating with Amazon delivery... hold tight! 📦",
+      "No gift yet—your Santa is probably wrapping it in office printer paper as we speak. 🧻",
+      "Santa's elves are on a coffee break. Your gift will land soon! ☕",
+      "Patience, young elf! Good gifts take time (or last-minute Blinkit orders). 🛵",
+      "Nothing in the meeting room yet—keep your Teams status Green! 🟢"
+    ];
+    let funnyIdx = 0;
 
     async function loadProgress() {
       if (!SCRIPT_URL.startsWith("http")) return;
@@ -346,7 +463,7 @@
         if (data.ok && data.total > 0) {
           document.getElementById("progressWrap").style.display = "block";
           document.getElementById("progressText").textContent =
-            `${data.completed} of ${data.total} friends have drawn their lots`;
+            `${data.completed}/${data.total} lots drawn • ${data.dropped}/${data.total} gifts dropped`;
           document.getElementById("progressFill").style.width =
             `${Math.round((data.completed / data.total) * 100)}%`;
         }
@@ -382,7 +499,57 @@
       document.getElementById(elId).style.display = "none";
     }
 
-    // Handle Login
+    function renderGiftSections(data) {
+      // Populate Meeting Room dropdown
+      const select = document.getElementById("roomSelect");
+      select.innerHTML = `<option value="">-- Select Meeting Room --</option>`;
+      (data.rooms || []).forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r;
+        opt.textContent = r;
+        select.appendChild(opt);
+      });
+
+      // Render Drop-Off Card (Santa)
+      const myDrop = data.myDrop || { status: "Pending", room: "", hint: "" };
+      const dropPill = document.getElementById("dropStatusPill");
+      dropPill.textContent = myDrop.status;
+      dropPill.className = "pill " + myDrop.status.toLowerCase();
+
+      if (myDrop.status === "Collected") {
+        document.getElementById("dropFormWrap").style.display = "none";
+        document.getElementById("dropCollectedNote").style.display = "block";
+      } else {
+        document.getElementById("dropFormWrap").style.display = "block";
+        document.getElementById("dropCollectedNote").style.display = "none";
+        if (myDrop.room) select.value = myDrop.room;
+        document.getElementById("dropHint").value = myDrop.hint || "";
+        document.getElementById("dropBtn").textContent =
+          myDrop.status === "Dropped" ? "✏️ Update Room / Hint" : "🎁 I've Dropped the Gift";
+      }
+
+      // Render Pickup Card (Receiver)
+      const myPickup = data.myPickup || { status: "Pending", room: "", hint: "" };
+      const pickupPill = document.getElementById("pickupStatusPill");
+      pickupPill.textContent = myPickup.status === "Pending" ? "Waiting" : myPickup.status;
+      pickupPill.className = "pill " + myPickup.status.toLowerCase();
+
+      document.getElementById("pickupPendingBox").style.display = myPickup.status === "Pending" ? "block" : "none";
+      document.getElementById("pickupReadyBox").style.display = myPickup.status === "Dropped" ? "block" : "none";
+      document.getElementById("pickupDoneBox").style.display = myPickup.status === "Collected" ? "block" : "none";
+
+      if (myPickup.status === "Dropped") {
+        document.getElementById("pickupRoom").textContent = myPickup.room;
+        if (myPickup.hint) {
+          document.getElementById("pickupHint").textContent = myPickup.hint;
+          document.getElementById("pickupHintRow").style.display = "block";
+        } else {
+          document.getElementById("pickupHintRow").style.display = "none";
+        }
+      }
+    }
+
+    // Login
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("loginBtn");
@@ -400,6 +567,7 @@
           sessionCreds = { email, passcode };
           if (data.alreadyDrawn) {
             document.getElementById("drawnName").textContent = data.drawnName;
+            renderGiftSections(data);
             showView("revealView");
           } else {
             document.getElementById("userName").textContent = data.name;
@@ -409,14 +577,14 @@
           showMessage("loginError", data.message || "Login failed.");
         }
       } catch (_) {
-        showMessage("loginError", "Could not connect to the server. Check your internet or Apps Script URL.");
+        showMessage("loginError", "Could not connect to the server. Check your Apps Script URL.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Verify & Enter";
       }
     });
 
-    // Handle Draw Lot
+    // Draw Lot
     document.getElementById("drawBtn").addEventListener("click", async () => {
       const btn = document.getElementById("drawBtn");
       const gift = document.getElementById("giftIcon");
@@ -430,6 +598,7 @@
         const data = await callApi({ action: "draw", ...sessionCreds });
         if (data.ok) {
           document.getElementById("drawnName").textContent = data.drawnName;
+          renderGiftSections(data);
           showView("revealView");
           confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
           loadProgress();
@@ -447,14 +616,79 @@
       }
     });
 
-    // Toggle Optional Passcode Reset Form
+    // Confirm Gift Drop
+    document.getElementById("dropForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("dropBtn");
+      hideMessage("dropMsg");
+
+      const room = document.getElementById("roomSelect").value;
+      const hint = document.getElementById("dropHint").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "Sending alert...";
+
+      try {
+        const data = await callApi({
+          action: "confirmDrop",
+          ...sessionCreds,
+          room,
+          hint
+        });
+        if (data.ok) {
+          renderGiftSections(data);
+          showMessage("dropMsg", "✅ " + data.message, true);
+          loadProgress();
+        } else {
+          showMessage("dropMsg", data.message || "Could not save drop details.");
+        }
+      } catch (_) {
+        showMessage("dropMsg", "Connection error. Please try again.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Confirm Gift Collection
+    document.getElementById("collectBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("collectBtn");
+      hideMessage("pickupMsg");
+
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      try {
+        const data = await callApi({ action: "confirmCollect", ...sessionCreds });
+        if (data.ok) {
+          renderGiftSections(data);
+          showMessage("pickupMsg", "🎉 " + data.message, true);
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.7 } });
+        } else {
+          showMessage("pickupMsg", data.message || "Could not update status.");
+          btn.disabled = false;
+          btn.textContent = "✅ Got My Gift!";
+        }
+      } catch (_) {
+        showMessage("pickupMsg", "Connection error. Please try again.");
+        btn.disabled = false;
+        btn.textContent = "✅ Got My Gift!";
+      }
+    });
+
+    // Funny Santa Radar Button
+    document.getElementById("pingSantaBtn").addEventListener("click", () => {
+      document.getElementById("funnyText").textContent = FUNNY_LINES[funnyIdx];
+      funnyIdx = (funnyIdx + 1) % FUNNY_LINES.length;
+    });
+
+    // Toggle Optional Passcode Reset
     document.getElementById("toggleResetBtn").addEventListener("click", () => {
       const form = document.getElementById("resetForm");
       form.style.display = form.style.display === "none" || form.style.display === "" ? "block" : "none";
       hideMessage("resetMsg");
     });
 
-    // Handle Passcode Reset
+    // Passcode Reset
     document.getElementById("resetForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("resetSubmitBtn");
@@ -464,7 +698,7 @@
       const confirmPasscode = document.getElementById("confirmPasscode").value.trim();
 
       if (newPasscode !== confirmPasscode) {
-        showMessage("resetMsg", "Passcodes do not match. Please try again.");
+        showMessage("resetMsg", "Passcodes do not match.");
         return;
       }
 
@@ -474,15 +708,12 @@
       try {
         const data = await callApi({
           action: "resetPassword",
-          email: sessionCreds.email,
-          passcode: sessionCreds.passcode,
+          ...sessionCreds,
           newPasscode
         });
-
         if (data.ok) {
           sessionCreds.passcode = newPasscode;
-          document.getElementById("newPasscode").value = "";
-          document.getElementById("confirmPasscode").value = "";
+          document.getElementById("resetForm").reset();
           showMessage("resetMsg", "✅ " + data.message, true);
         } else {
           showMessage("resetMsg", data.message || "Could not update passcode.");
@@ -495,24 +726,21 @@
       }
     });
 
-    // Handle Sign Out
+    // Sign Out
     document.getElementById("logoutBtn").addEventListener("click", () => {
       sessionCreds = { email: "", passcode: "" };
       document.getElementById("loginForm").reset();
       document.getElementById("resetForm").reset();
       document.getElementById("resetForm").style.display = "none";
-      hideMessage("loginError");
-      hideMessage("drawError");
-      hideMessage("resetMsg");
+      ["loginError", "drawError", "dropMsg", "pickupMsg", "resetMsg"].forEach(hideMessage);
       showView("loginView");
       loadProgress();
     });
 
-    // Lightweight Snowfall Canvas
+    // Snowfall Canvas
     const canvas = document.getElementById("snow");
     const ctx = canvas.getContext("2d");
     let flakes = [];
-
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -525,7 +753,6 @@
     }
     window.addEventListener("resize", resize);
     resize();
-
     function animateSnow() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
